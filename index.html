@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="site.css">
 <style>
 main { max-width: 42rem; margin: 0 auto; padding: 3rem 1rem 2rem; }
-header { margin-bottom: 2rem; }
+main > header { margin-bottom: 2rem; }
 h1 {
   margin: 0;
   font-size: clamp(2.25rem, 7vw, 3.25rem);
@@ -75,6 +75,24 @@ footer {
 </style>
 </head>
 <body>
+<!-- navigation -->
+<header class="masthead">
+<nav class="site-nav" aria-label="Main navigation">
+<a class="name" href="index.html">Jonah Dragan</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links" hidden>
+<span class="menu-icon" aria-hidden="true"></span>Menu
+</button>
+<div class="site-links" id="site-links">
+<a href="#about">About</a>
+<a href="#storytelling">Storytelling</a>
+<a href="1000/index.html">1000 Picture Books</a>
+<a href="1000/people.html">Authors &amp; Illustrators</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
+<script src="navigation.js" defer></script>
+<!-- /navigation -->
 <main>
 <header>
 <h1>Jonah Dragan</h1>

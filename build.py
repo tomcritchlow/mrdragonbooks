@@ -12,6 +12,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from html import escape
+from os.path import relpath
 from pathlib import Path
 
 from PIL import Image
@@ -103,12 +104,42 @@ def head_links(prefix):
             f'<link rel="icon" href="{prefix}../favicon.png">')
 
 
-def masthead(prefix):
-    return (f'<header class="masthead">\n'
-            f'<a class="name" href="{prefix}../">Jonah Dragan</a>\n'
-            f'<span class="site-links"><a href="{prefix}index.html">1000 Picture Books</a> '
-            f'<a href="{prefix}people.html">Authors &amp; Illustrators</a></span>\n'
-            f'</header>')
+def masthead(page):
+    folder = page.parent
+    homepage = ROOT / 'index.html'
+    home = '' if page == homepage else relpath(homepage, folder)
+    destinations = [
+        ('About', home + '#about'),
+        ('Storytelling', home + '#storytelling'),
+        ('1000 Picture Books', relpath(OUT / 'index.html', folder)),
+        ('Authors &amp; Illustrators', relpath(OUT / 'people.html', folder)),
+        ('Contact', home + '#contact'),
+    ]
+    links = []
+    for label, href in destinations:
+        active = ' aria-current="page"' if href == page.name else ''
+        links.append(f'<a href="{href}"{active}>{label}</a>')
+    return f'''<header class="masthead">
+<nav class="site-nav" aria-label="Main navigation">
+<a class="name" href="{relpath(homepage, folder)}">Jonah Dragan</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links" hidden>
+<span class="menu-icon" aria-hidden="true"></span>Menu
+</button>
+<div class="site-links" id="site-links">
+{chr(10).join(links)}
+</div>
+</nav>
+</header>
+<script src="{relpath(ROOT / 'navigation.js', folder)}" defer></script>'''
+
+
+def update_home_navigation():
+    page = ROOT / 'index.html'
+    before, start, rest = page.read_text().partition('<!-- navigation -->')
+    _, end, after = rest.partition('<!-- /navigation -->')
+    if not start or not end:
+        raise ValueError('Missing homepage navigation markers')
+    page.write_text(before + start + '\n' + masthead(page) + '\n' + end + after)
 
 
 # --- post pages -----------------------------------------------------------
@@ -161,7 +192,7 @@ def render_post(p, total):
 {head_links('../')}
 </head>
 <body>
-{masthead('../')}
+{masthead(OUT / 'posts' / f'{slug(p["n"])}.html')}
 <div class="layout">
 <div class="images">
 {imgs}
@@ -218,7 +249,7 @@ def render_index(posts):
 {head_links('')}
 </head>
 <body>
-{masthead('')}
+{masthead(OUT / 'index.html')}
 <div class="intro">
 <p class="eyebrow">The project</p>
 <h1>1000 Picture Books</h1>
@@ -286,7 +317,7 @@ def render_people(posts):
 {head_links('')}
 </head>
 <body>
-{masthead('')}
+{masthead(OUT / 'people.html')}
 <div class="intro">
 <p class="eyebrow">1000 Picture Books</p>
 <h1>Authors &amp; Illustrators</h1>
@@ -357,6 +388,7 @@ def make_thumbs(posts):
 def main():
     posts = load()
     total = len(posts)
+    update_home_navigation()
     made = make_thumbs(posts)
     for p in posts:
         (OUT / 'posts' / f'{slug(p["n"])}.html').write_text(render_post(p, total))
