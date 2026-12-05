@@ -1,26 +1,5 @@
 /* 1000 Picture Books archive; colours, type and .eyebrow come from ../site.css */
 a { color: inherit; }
-/* site header, shared by every archive page */
-.masthead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  width: calc(100% - 2rem);
-  max-width: 70rem;
-  margin: 0 auto;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.masthead .name {
-  font-size: 1.35rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.masthead .site-links { display: flex; gap: 1.25rem; font-size: 0.95rem; }
-.masthead .site-links a { color: var(--muted); text-decoration: none; }
-.masthead .site-links a:hover { color: var(--red); }
 /* page intro: index and people pages */
 .intro {
   max-width: 72rem;
@@ -157,15 +136,15 @@ a { color: inherit; }
 .person li span { display: block; }
 .person li .d { color: var(--muted); }
 /* post pages — mobile first: horizontal image strip on top, text below */
-nav {
+.text nav {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 0;
   font-size: 0.95rem;
 }
-nav a { color: var(--muted); text-decoration: none; }
-nav a:hover { color: var(--red); }
+.text nav a { color: var(--muted); text-decoration: none; }
+.text nav a:hover { color: var(--red); }
 .images {
   display: flex;
   overflow-x: auto;

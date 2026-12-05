@@ -27,6 +27,9 @@ caption, book metadata). To rebuild the archive after editing it:
     pip install Pillow
     python3 build.py
 
+The build also updates the shared header between the navigation markers in the
+homepage. Edit its links in `masthead()` in `build.py`.
+
 This regenerates `1000/index.html`, `1000/people.html`, `1000/posts/*.html`
 and `1000/search-data.js`, and creates any missing 300px grid thumbnails
 in `1000/media/thumb/`. The hand-written archive files are
