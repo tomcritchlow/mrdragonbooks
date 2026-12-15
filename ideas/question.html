@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Jonah Dragan: A question first</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600&display=swap">
+<style>
+/* Storytime opens with a question. One flat colour, one question, one book. */
+:root{--bg:#123a6b;--fg:#fff;--say:Caprasimo,"Cooper Black",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.125rem/1.6 Figtree,system-ui,sans-serif;transition:background .1s .75s,color .3s .3s;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.2em}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
+#wipe{position:fixed;inset:0;z-index:0;clip-path:circle(0 at 50% 50%)}
+#wipe.go{transition:clip-path .85s cubic-bezier(.6,0,.2,1);clip-path:circle(160% at var(--cx) var(--cy))}
+header,main{position:relative;z-index:1}
+header{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;align-items:baseline;padding:1.4rem 4vw}
+header .n{font:400 1.7rem/1 var(--say);text-decoration:none;margin-right:auto}header a{text-decoration:none;padding:.3rem 0}header a:hover{text-decoration:underline}
+.ask{min-height:calc(100vh - 5rem);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:4vw;align-items:center;padding:1rem 4vw 5rem}
+#q{font:400 clamp(2.6rem,var(--fs,6.2vw),7.2rem)/1.02 var(--say);margin:0 0 2.6rem;text-wrap:balance;letter-spacing:-.01em}
+button.more{all:unset;cursor:pointer;background:var(--fg);color:var(--bg);font:400 1.3rem/1 var(--say);padding:1.1rem 1.6rem;border-radius:99px;transition:transform .15s,background .1s .75s}
+button.more:hover{transform:scale(1.05) rotate(-1deg)}button.more:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
+.bk{justify-self:center;text-align:center;text-decoration:none;perspective:1200px}
+.bk img{max-width:100%;max-height:58vh;display:block;margin:0 auto 1.1rem;box-shadow:0 2px 3px #0005,0 26px 50px -12px #0009;transition:transform .5s;transform:rotate(var(--t,2deg))}
+.bk:hover img{transform:rotate(0) scale(1.03)}.bk b{display:block;font-weight:600}
+.swap{animation:in .6s .25s both cubic-bezier(.2,.9,.3,1.15)}@keyframes in{from{transform:translateY(40px) rotate(6deg);opacity:0}}
+section{padding:5rem 4vw;border-top:3px solid}section h2{font:400 clamp(2.2rem,5vw,4.2rem)/1 var(--say);margin:0 0 1.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5vw}.two>*{min-width:0}.two p{margin:0 0 1rem;max-width:34em}.two h3{font:400 1.6rem/1.1 var(--say);margin:0 0 .5rem}
+.all{font:400 clamp(1.25rem,2.1vw,1.8rem)/1.4 var(--say);margin:0}.all button{all:unset;cursor:pointer;display:inline;opacity:.62;transition:opacity .15s}.all button:hover,.all button:focus-visible,.all button[aria-current=true]{opacity:1}.all button:focus-visible{text-decoration:underline}
+.mail{font:400 clamp(1.5rem,4.4vw,3.6rem)/1.1 var(--say);overflow-wrap:anywhere}
+@media(max-width:800px){.ask{grid-template-columns:1fr;padding-top:2rem}.bk img{max-height:44vh}.two{grid-template-columns:1fr}#q{font-size:clamp(2.3rem,11vw,4rem)}}
+</style></head>
+<body><div id="wipe"></div>
+<header><a class="n" href="#top" data-copy="name"></a><a href="#about">About</a><a href="#storytelling">Storytelling</a><a data-link="books">1000 Picture Books</a><a href="#contact">Contact</a></header>
+<main id="top">
+<div class="ask"><div><h1 id="q" aria-live="polite"></h1><button class="more" type="button">Ask me another</button></div><a class="bk"></a></div>
+<section id="about"><h2 data-copy="tagline"></h2><div class="two"><p data-copy="about1"></p><p data-copy="about2"></p></div></section>
+<section id="storytelling"><h2>Storytelling</h2><div class="two"><div><h3>Tatterhood</h3><p data-copy="tatterMeta"></p><p data-copy="tatter"></p><p><a data-link="tatter">Listen on Apple Podcasts</a></p></div><div><div data-video></div><p style="margin-top:.7rem" data-copy="retelling"></p></div></div></section>
+<section><p class="all"></p></section>
+<section id="contact"><a class="mail" data-link="mail">jonah.dragan@gmail.com</a><p><a data-link="insta">Instagram</a>, <a data-link="yt">YouTube</a></p></section>
+</main>
+<script src="shared.js"></script><script src="questions.js"></script>
+<script>
+// [post, question verbatim from that review, title, flat colour]
+const fg=c=>{const v=parseInt(c.slice(1),16),l=((v>>16)*.299+(v>>8&255)*.587+(v&255)*.114);return l>150?"#15121c":"#fff"};
+let i=-1;
+function show(k,ev){i=k;const [n,q,t,c]=QUESTIONS[k],r=document.documentElement.style,f=fg(c),first=!ev;
+ const w=$("#wipe");w.className="";w.style.background=c;w.style.setProperty("--cx",(ev?.clientX||innerWidth/2)+"px");w.style.setProperty("--cy",(ev?.clientY||innerHeight/2)+"px");w.style.clipPath="";
+ if(!first&&!calm){void w.offsetWidth;w.classList.add("go")}
+ r.setProperty("--bg",c);r.setProperty("--fg",f);
+ r.setProperty("--fs",q.length>130?"3.9vw":q.length>85?"4.7vw":q.length>55?"5.6vw":"7vw");
+ const Q=$("#q"),b=$(".bk");Q.textContent=q;b.href=post(n);b.style.setProperty("--t",(k%2?-3:3)+"deg");b.innerHTML=`<img src="${big(n)}" alt=""><b></b>`;b.lastChild.textContent=t;
+ if(!first)for(const e of[Q,b]){e.classList.remove("swap");void e.offsetWidth;e.classList.add("swap")}
+ $$(".all button").forEach((e,j)=>e.setAttribute("aria-current",j===k))}
+$(".all").append(...QUESTIONS.flatMap((x,k)=>{const b=document.createElement("button");b.type="button";b.textContent=x[1];b.onclick=e=>{show(k,e);scrollTo({top:0,behavior:calm?"auto":"smooth"})};return[b," "]}));
+$(".more").onclick=e=>show((i+1)%QUESTIONS.length,e);show(0);
+</script></body></html>

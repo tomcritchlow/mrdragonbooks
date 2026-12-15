@@ -1,0 +1,18 @@
+/* Four endpapers, each from a line in the reviews. Motifs repeat on a half-drop. */
+const tile = (w, h, g) => `<pattern id="P" width="${w}" height="${h}" patternUnits="userSpaceOnUse" patternTransform="scale(1.25)">${g}</pattern>`;
+const tree = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${s})">${f ? `<path d="M-1.7 0V-40H1.7V0Z"/><path d="M0 -74C-20 -62 -20 -24 0 -18C20 -24 20 -62 0 -74Z"/><path d="M0 -14V-60M0 -32L-8 -42M0 -42L8 -52" stroke="var(--a)" stroke-width="2" fill="none" stroke-linecap="round"/>` : `<path d="M-1.8 0V-14H1.8V0Z"/><path d="M0 -78L17 -44H9L22 -12H-22L-9 -44H-17Z"/>`}</g>`;
+const pin = (x, y, a, k) => `<g transform="translate(${x} ${y}) rotate(${a})">${k ? `<path d="M-.9 -22L.9 -22L.3 24L-.3 24Z"/><circle cy="-25" r="4.4"/>` : `<path fill-rule="evenodd" d="M0 -30C2.6 -30 2.4 -20 1.5 -14L.3 26H-.3L-1.5 -14C-2.4 -20 -2.6 -30 0 -30ZM0 -27C-1 -27 -1 -19 0 -19C1 -19 1 -27 0 -27Z"/>`}</g>`;
+const star = (x, y, r) => `<path d="M${x} ${y - r}L${x + r * .22} ${y - r * .22}L${x + r} ${y}L${x + r * .22} ${y + r * .22}L${x} ${y + r}L${x - r * .22} ${y + r * .22}L${x - r} ${y}L${x - r * .22} ${y - r * .22}Z"/>`;
+const candle = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-4.5 0V-30H4.5V0Z"/><path d="M-12 0H12L8 6H-8Z"/><path d="M0 -34C-6 -39 -4 -47 0 -54C4 -47 6 -39 0 -34Z"/></g>`, cres = (x, y) => `<path transform="translate(${x} ${y})" d="M7 -15.5A17 17 0 1 0 7 15.5A16 16 0 0 1 7 -15.5Z"/>`;
+const scale = (x, y) => `<path d="M${x - 26} ${y}C${x - 26} ${y + 20} ${x - 9} ${y + 30} ${x} ${y + 37}C${x + 9} ${y + 30} ${x + 26} ${y + 20} ${x + 26} ${y}" fill="var(--a)" stroke="var(--b)" stroke-width="2.6"/><path d="M${x} ${y + 12}V${y + 25}" stroke="var(--b)" stroke-width="2.6" stroke-linecap="round"/>`;
+const E = [
+  ["The wild woodlands", "#2d5040", "#83ad92", COPY.woods, 836, tile(104, 168, tree(26, 84, .84, 0) + tree(78, 168, .84, 1) + tree(78, 84, .0, 0) + `<circle cx="78" cy="62" r="2"/><circle cx="26" cy="146" r="2"/>`)],
+  ["Needles and pins", "#d9928b", "#8c2a2c", COPY.fork, 893, tile(96, 128, pin(24, 34, 32, 1) + pin(72, 34, -32, 0) + pin(24, 98, -32, 0) + pin(72, 98, 32, 1))],
+  ["Candles flicker", "#2a3558", "#93a5d3", COPY.candles, 329, tile(120, 168, candle(30, 72) + cres(92, 46) + candle(90, 156) + cres(32, 130) + star(60, 14, 6) + star(60, 98, 6) + star(0, 56, 4) + star(120, 56, 4) + star(0, 140, 4) + star(120, 140, 4))],
+  ["The fire-breathing lizard", "#d7a540", "#8d5d10", "(yes, pronounced just like the fire-breathing lizard)", 0, tile(52, 48, [[0, 24], [52, 24], [26, 0], [0, -24], [52, -24]].sort((a, b) => b[1] - a[1]).map(p => scale(...p)).join("") + scale(26, 48).replace(/^/, "") )]
+];
+E[3][5] = tile(52, 48, [72, 48, 24, 0, -24, -48].map((y, i) => (i % 2 ? [26, -26, 78] : [0, 52]).map(x => scale(x, y)).join("")).join(""));
+let i = 0; try { i = (+(localStorage.getItem("jonah-end") ?? -1) + 1) % 4; localStorage.setItem("jonah-end", i) } catch { } if (location.hash) i = +location.hash.slice(1) % 4;
+$(".sw").innerHTML = E.map((e, j) => `<button type="button" data-i="${j}" aria-label="${e[0]}" style="--c:${e[2]};--d:${e[1]}"><i></i></button>`).join("");
+function set(j) { i = j; const e = E[i], b = document.body.style; b.setProperty("--a", e[1]); b.setProperty("--b", e[2]); $("#end").innerHTML = `<svg><defs>${e[5]}</defs><rect width="100%" height="100%" fill="url(#P)" style="color:var(--b)"/></svg>`; $("#P").style.fill = "var(--b)"; $$(".sw button").forEach((x, k) => x.setAttribute("aria-pressed", k === i)); $(".ln").innerHTML = `“${e[3]}”${e[4] ? ` <a href="${post(e[4])}">Read the review</a>` : ""}`; if (!calm) $("#end svg").animate([{ opacity: 0 }, { opacity: 1 }], 800) }
+$$(".sw button").forEach((x, k) => x.onclick = () => set(k)); set(i);

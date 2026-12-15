@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Jonah Dragan: The living room</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&family=Chonburi&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+SC:wght@700&family=Oswald:wght@500&family=Sorts+Mill+Goudy&display=swap">
+<style>
+/* Jonah's real living room: charcoal shelves, brick behind, the fireplace, and the iron dragon on the mantel. */
+:root{--wood:#3c3d3f;--wood-hi:#56585a;--wood-lo:#232426;--brick:#5b2f25;--fire:#ff9a3c;--card:#f7f3ea;--ink:#1d1a18;--sh:170px;--u:26px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--wood-lo);color:var(--card);font:400 1.15rem/1.55 Alegreya,Georgia,serif;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.2em}:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+.room{position:relative;padding:0 var(--u);background-color:#2a1511}
+.row{position:relative;border-bottom:var(--u) solid var(--wood);border-image:linear-gradient(var(--wood-hi) 0,var(--wood) 12%,#2d2e30 85%,#151617) 1;display:flex;align-items:flex-end;min-height:calc(var(--sh) + 26px);padding:22px 10px 0;box-shadow:inset 0 34px 34px -20px #000c,inset 16px 0 24px -12px #000a,inset -16px 0 24px -12px #000a;content-visibility:auto;contain-intrinsic-size:auto 222px}
+.room:before,.room:after{content:"";position:absolute;top:0;bottom:0;width:var(--u);background:linear-gradient(90deg,#222325,var(--wood-hi) 45%,var(--wood));z-index:2}.room:before{left:0}.room:after{right:0}
+.sp{all:unset;box-sizing:border-box;position:relative;flex:none;cursor:pointer;overflow:hidden;border-radius:2px 2px 0 0;transition:transform .16s,margin .16s;transform-origin:0 100%;box-shadow:inset 2px 0 1px -1px #fff5,inset -3px 0 3px -1px #0007,1px 0 1px #0006}
+.sp span{position:absolute;left:50%;top:9px;bottom:7px;width:1.1em;margin-left:-.55em;writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-orientation:sideways;line-height:1.1;font-size:var(--f);text-overflow:ellipsis}
+.sp:hover,.sp:focus-visible,.sp.on{transform:translateY(-13px)!important;outline:0;filter:brightness(1.18)}
+.lean{transform:rotate(var(--l));margin-right:var(--m,0)}
+.hearth{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,33vw,470px) minmax(0,1fr);border-bottom:var(--u) solid var(--wood)}
+.side .row:last-child{border-bottom:0}.side{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}.side:first-child{border-right:var(--u) solid var(--wood)}.side:last-child{border-left:var(--u) solid var(--wood)}
+.fp{position:relative;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 34px 40px -20px #000c;cursor:default}
+#drg{position:relative;align-self:flex-end;margin:14px 12% -4px 0;width:50%;background:none;border:0;padding:0;cursor:pointer;z-index:2}#drg svg{display:block;width:100%;overflow:visible}
+.mantel{height:34px;margin:0 -8px;background:linear-gradient(var(--wood-hi),var(--wood) 30%,#1d1e20);z-index:1;box-shadow:0 8px 14px #000b}
+.box{height:330px;background:linear-gradient(90deg,#1c1d1f,#3b3c3e 12%,#2b2c2e 50%,#3b3c3e 88%,#1c1d1f);display:grid;place-items:end center;padding:0 17%}
+#fire{width:100%;height:268px;background:#0a0605;border-radius:50% 50% 0 0/34% 34% 0 0;box-shadow:0 0 0 9px #222325,0 0 0 11px #4b4d4f,0 0 90px #ff7a1f55}
+h1{position:relative;margin:0;text-transform:uppercase;font:400 clamp(2.6rem,10.2vw,10.6rem)/.74 Chonburi,serif;color:#f3d9a4;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 1px 0 #c9a263,0 2px 0 #b58e50,0 3px 0 #9d783f,0 4px 0 #85632f,0 5px 0 #6c4f23,0 12px 20px #000d;padding-top:.12em;margin-bottom:-.02em}
+.top{justify-content:center;min-height:0;padding:2.2rem 1rem 0;gap:2vw}
+nav{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;justify-content:center;padding:.85rem 1rem;background:var(--wood-lo);position:sticky;top:0;z-index:20;box-shadow:0 3px 12px #000a}nav a{text-decoration:none;padding:.3rem 0;font-weight:700}nav a:hover{color:var(--fire)}
+.tag{text-align:center;margin:0;padding:.9rem 1rem;font-style:italic;font-size:1.4rem;background:linear-gradient(var(--wood-hi),var(--wood) 14%,#2c2d2f)}
+.nook{align-items:stretch;gap:clamp(1.5rem,4vw,4rem);padding:3rem clamp(1rem,4vw,4rem) 0;content-visibility:visible}
+.nook>*{min-width:0}.frame{align-self:flex-end;flex:0 1 44%;border:16px solid #17120d;outline:2px solid #9a7a3d;outline-offset:-8px;box-shadow:0 10px 22px #000c}.frame img{display:block;width:100%}
+.card{align-self:flex-end;flex:1;background:var(--card);color:var(--ink);padding:1.8rem 2rem;box-shadow:0 6px 18px #000a;margin-bottom:0}.card p{margin:0 0 .9rem;max-width:36em}.card p:last-child{margin:0}.card h2{font:400 2.5rem/1 Rakkas,serif;margin:0 0 .7rem}.card h3{margin:0 0 .2rem;font-size:1.4rem;line-height:1.2}.card a{color:#9c2d14}
+.sort{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;padding:1rem 1.2rem;background:linear-gradient(var(--wood-hi),var(--wood) 14%,#2c2d2f)}.sort h2{font:400 2.2rem/1 Rakkas,serif;margin:0}
+.sort div{display:flex;flex-wrap:wrap;gap:.4rem}.sort button{font:700 1rem/1 Alegreya,serif;color:var(--card);background:#1b1c1e;border:1px solid #6d7073;padding:.65rem .9rem;cursor:pointer;border-radius:2px}.sort button:hover{background:#4a4c4f}.sort button[aria-pressed=true]{background:#f3d9a4;color:var(--ink);border-color:#f3d9a4}
+#pk{position:fixed;z-index:40;left:0;top:0;width:290px;background:var(--card);color:var(--ink);padding:14px;box-shadow:0 14px 40px #000d;pointer-events:none;opacity:0;transition:opacity .12s;font-size:1rem;line-height:1.4}#pk.v{opacity:1}#pk.pin{pointer-events:auto}#pk img{display:block;max-width:100%;max-height:230px;margin:0 auto 10px;box-shadow:0 3px 10px #0006}#pk b{display:block;font-size:1.15rem;line-height:1.15}#pk p{margin:.4rem 0}#pk a{color:#9c2d14;font-weight:700}#pk:not(.pin) .m{display:none}
+footer{background:linear-gradient(90deg,#b9803f,#cf9450 30%,#b87c3a 60%,#cb9150);color:#24150a;padding:3.4rem 1.2rem 5rem;text-align:center;font-size:1.3rem}footer a{font-weight:700}footer p{margin:0 0 .6rem}
+@media(max-width:800px){:root{--sh:140px;--u:15px}.hearth{grid-template-columns:1fr}.side{display:none}.nook{flex-direction:column;padding-top:1.5rem;gap:1.2rem}.frame,.card{flex:none;align-self:stretch}.top .sp{display:none}h1{font-size:9.6vw}}
+</style></head><body>
+<nav aria-label="Main navigation"><a href="#about">About</a><a href="#storytelling">Storytelling</a><a href="#books">1000 Picture Books</a><a href="#contact">Contact</a></nav>
+<div class="room">
+<div class="row top"><h1 data-copy="name"></h1></div>
+<div class="hearth"><div class="side" id="s1"></div><div class="fp"><button id="drg" aria-label="Wake the dragon"><svg viewBox="0 0 300 250" aria-hidden="true"></svg></button><div class="mantel"></div><div class="box"><canvas id="fire" width="300" height="268"></canvas></div></div><div class="side" id="s2"></div></div>
+<p class="tag" data-copy="tagline"></p>
+<div class="row nook" id="about"><div class="frame"><img src="../jonah.webp" alt="Jonah Dragan in front of shelves of picture books"></div><div class="card"><p data-copy="about1"></p><p data-copy="about2"></p></div></div>
+<div class="row nook" id="storytelling"><div class="card"><h2>Storytelling</h2><h3>Tatterhood</h3><p data-copy="tatterMeta" style="font-style:italic"></p><p data-copy="tatter"></p><p><a data-link="tatter">Listen on Apple Podcasts</a></p></div><div class="frame"><div data-video></div></div></div>
+<div class="sort" id="books"><h2>1000 Picture Books</h2><div role="group" aria-label="Arrange the shelves"><button data-s="n" aria-pressed="true">As he read them</button><button data-s="c" aria-pressed="false">By color</button><button data-s="t" aria-pressed="false">By title</button><button data-s="a" aria-pressed="false">By author</button></div></div>
+<div id="case"></div>
+</div>
+<footer id="contact"><p data-copy="farewell"></p><p><a data-link="mail">jonah.dragan@gmail.com</a></p><p><a data-link="insta">Instagram</a>, <a data-link="yt">YouTube</a></p></footer>
+<div id="pk"></div>
+<script src="books.js"></script><script src="shared.js"></script><script src="dragonlib.js"></script><script>
+/* brick */
+(()=>{const c=document.createElement("canvas");c.width=480;c.height=256;const g=c.getContext("2d"),R=rng(31);g.fillStyle="#1d0f0c";g.fillRect(0,0,480,256);for(let y=0;y<8;y++)for(let x=-1;x<6;x++){const l=13+R()*12,o=y%2?40:0;g.fillStyle=`hsl(${10+R()*9} ${32+R()*16}% ${l}%)`;g.fillRect(x*80+o+2,y*32+2,76,28);for(let k=0;k<26;k++){g.fillStyle=`rgba(${R()<.6?"0,0,0":"255,210,180"},${R()*.12})`;g.fillRect(x*80+o+2+R()*70,y*32+2+R()*24,2+R()*8,1+R()*4)}}$(".room").style.backgroundImage=`url(${c.toDataURL()})`})();
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),hsl=h=>{const[r,g,b]=rgb(h).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let H=0;if(d)H=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return[H*60,M+m===0||M+m===2?0:d/(1-Math.abs(M+m-1)),(M+m)/2]};
+const lum=h=>{const[r,g,b]=rgb(h);return r*.3+g*.59+b*.11};
+const FF=["700 {}px 'Alegreya SC'","500 {}px Oswald","400 {}px 'Sorts Mill Goudy'","400 {}px Rakkas","700 {}px Alegreya"];
+BOOKS.forEach(b=>{const R=rng(b.n*7919+3);R();const wb=x=>'#'+rgb(x).map((v,i)=>Math.min(255,Math.round(v*[1.13,1.01,.86][i])).toString(16).padStart(2,'0')).join('');b.c=wb(b.c);b.d=wb(b.d);let[h,s,l]=hsl(b.c);b.H=[h,s,l];b.bg=`hsl(${h} ${Math.min(88,s*100*1.12+2)}% ${Math.max(15,Math.min(90,l*112))}%)`;const L=l*1.12;b.fg=lum(b.d)-lum(b.c)>70?b.d:lum(b.c)-lum(b.d)>80?b.d:L>.52?"#191512":"#f6ead2";b.wd=15+Math.floor(R()*13);b.ht=.66+.34*Math.min(1,b.h/860)-(b.w>b.h*1.05?.12:0)+R()*.04;b.ft=FF[Math.floor(R()*FF.length)]});
+const SH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sh"));
+function spine(b,sh,lean,gap){const e=document.createElement("button");e.className="sp";e.b=b;const f=Math.min(14,b.wd*.62);e.style.cssText=`width:${b.wd}px;height:${Math.min(1,b.ht)*sh}px;background:${b.bg};color:${b.fg};--f:${f}px`;if(lean){e.classList.add("lean");e.style.setProperty("--l",lean+"deg");if(gap)e.style.marginLeft=gap+"px"}const s=document.createElement("span");s.textContent=b.t;s.style.font=b.ft.replace("{}",f);e.append(s);e.setAttribute("aria-label",b.t+(b.a?" by "+b.a:""));return e}
+function fill(el,list,w,sh,end=true){let x=0,i=0;const r=document.createElement("div");r.className="row";const cut=end?70:0;while(i<list.length&&x+list[i].wd<w-cut){x+=list[i].wd;r.append(spine(list[i],sh));i++}if(end)for(let k=0;k<2&&i<list.length;k++,i++)r.append(spine(list[i],sh,-(7+k*4),k?9:sh*.14));el.append(r);return list.slice(i)}
+let mode="n";
+function build(){const w=$(".room").clientWidth-parseFloat(getComputedStyle($(".room")).paddingLeft)*2-20,sh=SH();let l=[...BOOKS];
+ if(mode==="t")l.sort((a,b)=>a.t.replace(/^(The|A|An) /,"").localeCompare(b.t.replace(/^(The|A|An) /,"")));if(mode==="a")l.sort((a,b)=>(a.a||"~").split(" ").pop().localeCompare((b.a||"~").split(" ").pop()));
+ if(mode==="c"){const k=b=>b.H[1]<.16||b.H[2]>.88||b.H[2]<.09?1000+(1-b.H[2])*100:Math.floor(((b.H[0]+14)%360)/18)*18+(Math.floor(((b.H[0]+14)%360)/18)%2?b.H[2]:1-b.H[2])*17;l.sort((a,b)=>k(a)-k(b))}
+ $("#case").replaceChildren();let i=0;while(l.length){l=fill($("#case"),l,w,sh,i++%3!==1)}
+ for(const[id,f] of[["#s1",0],["#s2",400]]){const s=$(id);s.replaceChildren();let q=BOOKS.filter(b=>b.H[1]>.3&&b.k).slice(f),sw=s.clientWidth-20;if(sw<60)continue;for(let k=0;k<3;k++)q=fill(s,q,sw,sh*.82,k!==1)}}
+build();let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;build()}});
+$$("[data-s]").forEach(b=>b.onclick=()=>{mode=b.dataset.s;$$("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));build()});
+const pk=$("#pk");let pin=null;
+function peek(e){const b=e.b;pk.innerHTML=`<img alt=""><b></b><span></span><p class="o"></p><p class="m"><a>Read the whole review</a></p>`;$("img",pk).src=cover(b.n);$("b",pk).textContent=b.t;$("span",pk).textContent=b.a;$(".o",pk).textContent=b.o;$("a",pk).href=post(b.n);const r=e.getBoundingClientRect();const pl=()=>{const h=pk.offsetHeight;pk.style.left=Math.max(8,Math.min(innerWidth-298,r.left+r.width/2-145))+"px";pk.style.top=(r.top-h-22>8?r.top-h-22:Math.min(innerHeight-h-8,r.bottom+14))+"px"};pl();$("img",pk).onload=pl;pk.classList.add("v")}
+const off=()=>{pin?.classList.remove("on");pin=null;pk.classList.remove("v","pin")};
+document.addEventListener("pointerover",e=>{if(pin||e.pointerType==="touch")return;const s=e.target.closest?.(".sp");s?peek(s):pk.classList.remove("v")});
+document.addEventListener("click",e=>{if(e.target.closest("#pk"))return;const s=e.target.closest(".sp"),was=pin;off();if(s&&s!==was){pin=s;s.classList.add("on");peek(s);pk.classList.add("pin")}});addEventListener("keydown",e=>e.key==="Escape"&&off());addEventListener("scroll",()=>pk.classList.remove("v","pin")||pin?.classList.remove("on"),{passive:true});
+/* fire, and the dragon who feeds it */
+(()=>{const C={ink:"#0d0b0a",body:"#4a4340",belly:"#6b5f57",horn:"#7d6f64",fin:"#5a504a",scale:"#26211f",mouth:"#1a0f0c"},B=DRAGON.body([[104,74],[132,86],[150,122],[128,156],[104,186],[120,218],[168,226],[214,208],[234,168],[214,130],[234,96],[268,104],[262,134]],t=>t<.12?15+t*60:t<.5?23:23*Math.pow(1-(t-.5)/.5,.75)+2,{side:-1,step:3});
+ const paw=(x,y)=>`<g fill="${C.body}" stroke="${C.ink}" stroke-width="2"><path d="M${x+6} ${y-34}q-12 12-8 30h22q2-18-2-30z"/><path d="M${x-12} ${y}q2-10 10-8 4-4 8 0 8-2 10 8z"/></g>`;
+ $("#drg svg").innerHTML=`<path d="M58 240h216q10 0 12 10H44q4-10 14-10z" fill="#37312e" stroke="${C.ink}" stroke-width="2"/>`+paw(186,241)+DRAGON.svg(B,C,1.8)+paw(112,241)+`<g transform="translate(-2 22) scale(.4)">${DRAGON.head(C,4.6)}</g>`})();
+const fc=$("#fire"),g=fc.getContext("2d");let P=[],roar=0;
+function burn(t){g.globalCompositeOperation="source-over";g.fillStyle="#0a0605";g.fillRect(0,0,300,268);const gl=g.createRadialGradient(150,250,10,150,230,200);gl.addColorStop(0,"#ff6a1a"+(roar>0?"aa":"66"));gl.addColorStop(1,"#0a060500");g.fillStyle=gl;g.fillRect(0,0,300,268);
+ const n=roar>0?9:4;for(let i=0;i<n;i++)P.push({x:150+(Math.random()-.5)*150,y:246,r:14+Math.random()*18,l:1,v:1.2+Math.random()*1.8+(roar>0?1.4:0)});roar--;
+ g.globalCompositeOperation="lighter";P=P.filter(p=>(p.l-=.017)>0);for(const p of P){p.y-=p.v;p.x+=Math.sin(t/190+p.y/24)*.8+(150-p.x)*.016;const r=p.r*p.l,c=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r);c.addColorStop(0,`rgba(255,${100+p.l*130|0},${p.l*70|0},${p.l*.55})`);c.addColorStop(1,"rgba(190,30,0,0)");g.fillStyle=c;g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill()}
+ g.globalCompositeOperation="source-over";for(const[x,y,a,w] of[[86,250,-.1,150],[112,236,.14,120],[96,258,.03,130]]){g.save();g.translate(x,y);g.rotate(a);g.fillStyle="#20110a";g.beginPath();g.roundRect(0,-9,w,18,9);g.fill();g.fillStyle="#ff6a1a55";g.fillRect(10,-8,w-30,2.5);g.restore()}
+ if(!calm)requestAnimationFrame(burn)}for(let i=0;i<(calm?1:60);i++)for(let k=0;k<3;k++)P.push({x:150+(Math.random()-.5)*130,y:246-Math.random()*60,r:26,l:Math.random(),v:2});requestAnimationFrame(burn);
+$("#drg").onclick=()=>{roar=130;const s=$("#drg svg");for(let i=0;i<(calm?0:34);i++){const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("r",3+Math.random()*7);c.setAttribute("fill",["#ff7a1a","#ffb13b","#ffe08a","#e8401a"][i%4]);s.append(c);c.animate([{transform:"translate(10px,74px) scale(.3)",opacity:1},{transform:`translate(${-70-Math.random()*130}px,${30+Math.random()*80}px) scale(1.5)`,opacity:0}],{duration:500+Math.random()*500,delay:i*14,easing:"cubic-bezier(.1,.6,.4,1)",fill:"both"}).onfinish=()=>c.remove()}};
+</script></body></html>

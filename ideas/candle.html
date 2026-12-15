@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Jonah Dragan: Candlelight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Almendra:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* One candle, held by the visitor. Everything on the page is lit by it. */
+:root{color-scheme:dark;--night:#0b0806;--tallow:#ffe3b3;--flame:#ffb04a;--smoke:#c9ab83;--x:60vw;--y:40vh;--r:420px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--tallow);font:400 1.3rem/1.55 Almendra,Georgia,serif;overflow-x:hidden}
+a{color:var(--flame);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--flame);outline-offset:4px}
+.glow,.dark,#fx{position:fixed;inset:0;pointer-events:none}
+.dark{z-index:5;background:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0,#0b080626 45%,#0b080670 100%);transition:opacity .5s}
+.glow{z-index:6;mix-blend-mode:overlay;background:radial-gradient(circle calc(var(--r)*1.25) at var(--x) var(--y),#ffc27a 0,#f59a3fb0 22%,#c8752a55 50%,transparent 85%)}
+.halo{position:fixed;inset:0;z-index:7;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle calc(var(--r)*.8) at var(--x) var(--y),#ffbe6a70 0,#e58a3030 22%,#8a431412 55%,transparent 80%)}.out .halo{opacity:0}
+#fx{z-index:8}
+.out .glow{opacity:0}.out .dark{background:#0b080699}
+.hero{position:relative;min-height:min(100vh,64vw);min-height:max(620px,min(100vh,64vw));overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.74) contrast(1.1) sepia(.3)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,var(--night))}
+nav{position:absolute;z-index:7;top:0;right:0;left:0;display:flex;gap:.4rem 1.8rem;flex-wrap:wrap;justify-content:flex-end;padding:1.4rem 5vw}
+nav a{color:var(--tallow);text-decoration:none;padding:.4rem 0}nav a:hover{color:#fff;text-decoration:underline}
+.title{position:absolute;z-index:7;left:5vw;bottom:3rem;right:5vw;text-shadow:0 2px 30px #000}
+h1{font:400 clamp(3.6rem,11.5vw,10.5rem)/.82 "Almendra SC",serif;margin:0 0 1.4rem -.04em;letter-spacing:-.02em}
+.title p{margin:0;font-style:italic;font-size:1.5rem;color:var(--smoke)}
+main{position:relative}
+section{max-width:1120px;margin:0 auto;padding:6rem 5vw}
+.lead{font-size:clamp(1.9rem,3.9vw,3.3rem);line-height:1.2;max-width:22em;text-wrap:balance;margin:0}
+h2{font:400 clamp(2.4rem,5vw,4rem)/1 "Almendra SC",serif;margin:0 0 1.6rem;color:var(--flame)}
+h3{font-size:1.7rem;margin:0 0 .4rem;line-height:1.2}
+p{margin:0 0 1.2rem;max-width:34em}.meta{color:var(--smoke);font-size:1.1rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4rem}.two>*{min-width:0}
+.wall{display:flex;flex-wrap:wrap;gap:2.2rem 2rem;align-items:flex-end;margin:2.5rem 0}
+.wall a{display:block;transition:transform .3s}.wall a:hover{transform:translateY(-6px)}.wall img{display:block;height:clamp(120px,16vw,190px);width:auto;max-width:100%}
+button.snuff{all:unset;cursor:pointer;color:var(--tallow);padding:.4rem 0}button.snuff:hover{text-decoration:underline}button.snuff:focus-visible{outline:2px solid var(--flame)}
+.last{padding-bottom:9rem}.last p{font-size:1.5rem}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:3rem}:root{--r:300px}section{padding-block:4rem}.hero img{object-position:50% 0}nav{justify-content:flex-start;gap:.2rem 1.2rem}}
+</style></head>
+<body>
+<div class="glow"></div><div class="halo"></div><div class="dark"></div><canvas id="fx"></canvas>
+<header class="hero"><img src="../jonah.webp" alt="Jonah Dragan in front of shelves of picture books">
+<nav><a href="#about">About</a><a href="#storytelling">Storytelling</a><a data-link="books">1000 Picture Books</a><a href="#contact">Contact</a><button class="snuff" type="button">Snuff the candle</button></nav>
+<div class="title"><h1>Jonah<br>Dragan</h1><p data-copy="tagline"></p></div></header>
+<main>
+<section><p class="lead" data-copy="candles"></p></section>
+<section id="about" class="two"><p data-copy="about1"></p><p data-copy="about2"></p></section>
+<section id="storytelling"><h2>Storytelling</h2><div class="two">
+<div><h3>Tatterhood</h3><p class="meta" data-copy="tatterMeta"></p><p data-copy="tatter"></p><p><a data-link="tatter">Listen on Apple Podcasts</a></p></div>
+<div><div data-video></div><p class="meta" style="margin-top:.8rem" data-copy="retelling"></p></div></div></section>
+<section id="books"><h2>1000 Picture Books</h2><p class="lead" data-copy="thousand"></p><div class="wall"></div><p><a data-link="books">Browse all 1000 books</a></p></section>
+<section id="contact" class="last"><h2>Contact</h2><p><a data-link="mail">jonah.dragan@gmail.com</a></p><p><a data-link="insta">Instagram</a>, <a data-link="yt">YouTube</a></p></section>
+</main>
+<script src="shared.js"></script>
+<script>
+$(".wall").innerHTML=[329,158,183,11,444,750,66,813,723,1001,244,841].map(n=>`<a href="${post(n)}"><img loading="lazy" src="${cover(n)}" alt="Read the review"></a>`).join("");
+const c=$("#fx"),g=c.getContext("2d");let W,H,D;const size=()=>{D=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+"px";c.style.height=H+"px"};size();addEventListener("resize",size);
+let tx=innerWidth*(innerWidth<760?.72:.645),ty=innerHeight*.5,x=tx,y=ty,lit=true,sparks=[],vx=0;
+addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY});
+$(".snuff").onclick=e=>{lit=!lit;document.body.classList.toggle("out",!lit);e.target.textContent=lit?"Snuff the candle":"Light it again";for(let i=0;i<26;i++)sparks.push({x,y:y-20,vx:(Math.random()-.5)*.8,vy:-Math.random()*1.6-.3,l:1,s:1})};
+const R=rng(77),eyes=Array.from({length:11},(_,i)=>({x:R(),y:.08+R()*.8,s:4+R()*6,p:R()*9,g:.9+R()*.6,o:0}));
+function flame(t){const s=1+Math.sin(t/90)*.04+Math.sin(t/37)*.03,l=Math.max(-.5,Math.min(.5,-vx*.02))+Math.sin(t/400)*.05;
+ g.save();g.translate(x,y);
+ const gr=g.createLinearGradient(0,6,0,120);gr.addColorStop(0,lit?"#ffdf9c":"#8d7c5f");gr.addColorStop(.25,lit?"#e0b673":"#6d5f48");gr.addColorStop(.65,"#7a5c33aa");gr.addColorStop(1,"#3a291500");
+ g.fillStyle=gr;g.beginPath();g.moveTo(-10,12);g.quadraticCurveTo(-4,5,0,9);g.quadraticCurveTo(5,4,10,11);g.lineTo(11,120);g.lineTo(-11,120);g.fill();g.beginPath();g.ellipse(-9,24,3,13,0,0,7);g.ellipse(8,18,2.5,8,0,0,7);g.fill();
+ g.strokeStyle="#1a0d04";g.lineWidth=2;g.beginPath();g.moveTo(0,9);g.lineTo(l*4,-2);g.stroke();
+ if(lit){g.globalCompositeOperation="lighter";for(const [w,h,col] of [[13,46,"#ff7a1a88"],[9,36,"#ffb13bcc"],[5,22,"#fff3cfee"]]){g.fillStyle=col;g.beginPath();g.moveTo(0,4);g.bezierCurveTo(-w*1.3,-h*.15,-w*.7+l*18,-h*.6*s,l*46,-h*s);g.bezierCurveTo(w*.7+l*18,-h*.6*s,w*1.3,-h*.15,0,4);g.fill()}}
+ g.restore()}
+function tick(t){const ox=x;x+=(tx-x)*.12;y+=(ty-y)*.12;vx=x-ox;
+ const fl=Math.sin(t/80)*6+Math.sin(t/31)*4+Math.sin(t/470)*14,b=innerWidth<760?300:Math.min(760,innerWidth*.46);
+ const st=document.documentElement.style;st.setProperty("--x",x+"px");st.setProperty("--y",(y-18)+"px");st.setProperty("--r",b+(calm?0:fl)+"px");
+ g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+ for(const e of eyes){const ex=e.x*W,ey=e.y*H,d=Math.hypot(ex-x,ey-y),want=(!lit||d>b*1.02)&&Math.sin(t/2600+e.p)>(lit?.45:-.5)?1:0;e.o+=(want-e.o)*(want?.02:.2);if(e.o<.02)continue;
+  const bl=Math.sin(t/900+e.p*7)>.985?.1:1,dx=(x-ex)/Math.max(d,1)*e.s*.28,dy=(y-ey)/Math.max(d,1)*e.s*.28;g.globalAlpha=e.o*(lit?.75:1);
+  for(const k of[-1,1]){g.fillStyle="#ffcf5c";g.beginPath();g.ellipse(ex+k*e.s*1.5,ey,e.s*e.g*.8,e.s*bl,0,0,7);g.fill();g.fillStyle="#120a04";g.beginPath();g.ellipse(ex+k*e.s*1.5+dx,ey+dy,e.s*.25,e.s*.75*bl,0,0,7);g.fill()}g.globalAlpha=1}
+ flame(t);
+ if(lit&&!calm&&Math.random()<.06)sparks.push({x,y:y-40,vx:(Math.random()-.5)*.5-vx*.02,vy:-Math.random()*1.2-.4,l:1,s:0});
+ sparks=sparks.filter(s=>(s.l-=.012)>0);for(const s of sparks){s.x+=s.vx+Math.sin(t/200+s.y/20)*.3;s.y+=s.vy;g.fillStyle=s.s?`rgba(200,190,175,${s.l*.12})`:`rgba(255,170,70,${s.l})`;g.beginPath();g.arc(s.x,s.y,s.s?14-s.l*9:1.4,0,7);g.fill()}
+ requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script></body></html>

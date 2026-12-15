@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Jonah Dragan: The long dragon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;800&family=Grenze:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Mr. Dragan is pronounced like the lizard, so the page is one long dragon, head at the top, tail at the bottom. */
+:root{--sky:#cfe6ef;--ink:#1c2342;--red:#d8392b;--say:"Grenze Gotisch",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 1.36rem/1.42 Grenze,Georgia,serif;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.16em;text-decoration-color:var(--red);text-decoration-thickness:2px}a:hover{color:#a81f14}:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#pg{position:relative;max-width:1280px;margin:0 auto;padding:0 40px}
+#d{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}#hd{cursor:pointer;pointer-events:auto;outline:none}#hd:focus-visible{outline:3px solid var(--ink)}
+header{position:relative;z-index:3;padding:1.6rem 0 0;pointer-events:none}header nav{width:fit-content}header a{pointer-events:auto}
+nav{display:flex;flex-wrap:wrap;gap:.2rem 1.7rem;font-weight:600}nav a{text-decoration:none;padding:.3rem 0}nav a:hover{text-decoration:underline}
+h1{font:800 clamp(6rem,17.5vw,15.5rem)/.84 var(--say);margin:3.6rem 0 0 -.03em;letter-spacing:-.02em}
+h1 span{display:inline-block;transition:color .25s}h1 span.hot{color:#ff6a1a}
+.tl{font-size:1.75rem;margin:2.6rem 0 0}
+section{position:relative;z-index:3;width:54%;margin-top:250px}section.r{margin-left:auto}
+section.r.wide,section.wide{width:100%}
+h2{font:800 clamp(3rem,6vw,5rem)/.8 var(--say);margin:0 0 1.4rem}h3{font-size:1.75rem;line-height:1.1;margin:0 0 .2rem}p{margin:0 0 1rem;max-width:33em}.meta{font-style:italic}
+.ph{border:4px solid var(--ink);display:block;width:100%;margin-bottom:1.5rem}
+[data-video]{border:4px solid var(--ink)}
+.cv{position:relative;height:640px;margin-top:2rem;z-index:auto}.wide{z-index:auto}.wide>*{position:relative;z-index:3}.wide>.cv{z-index:auto}
+.cv a{position:absolute;transition:transform .25s;transform:rotate(var(--r));z-index:1}.cv a.f{z-index:3}.cv a:hover{transform:rotate(0) scale(1.06)}.cv img{display:block;width:100%;box-shadow:0 2px 3px #1c234266,0 14px 22px -6px #1c234280}
+.say{font-size:clamp(1.8rem,3.1vw,2.6rem);line-height:1.12;max-width:20em}
+#contact{padding-bottom:9rem;width:60%}#contact .say a{overflow-wrap:anywhere}
+@media(max-width:760px){#pg{padding:0 18px;overflow-x:clip}section,section.r,#contact{width:100%;margin-top:190px}section:not(.wide)>div{background:var(--sky);padding:6px 0}h1{font-size:27vw;margin-top:13.5rem}.cv{height:760px}}
+</style></head><body><div id="pg">
+<svg id="d"></svg>
+<header><nav aria-label="Main navigation"><a href="#about">About</a><a href="#storytelling">Storytelling</a><a href="#books">1000 Picture Books</a><a href="#contact">Contact</a></nav>
+<h1 aria-label="Jonah Dragan"><span>J</span><span>o</span><span>n</span><span>a</span><span>h</span><br><span>D</span><span>r</span><span>a</span><span>g</span><span>a</span><span>n</span></h1><p class="tl" data-copy="tagline"></p></header>
+<section id="about" class="r"><div><img class="ph" src="../jonah.webp" alt="Jonah Dragan in front of shelves of picture books"><p data-copy="about1"></p><p data-copy="about2"></p></div></section>
+<section id="storytelling"><div><h2>Storytelling</h2><h3>Tatterhood</h3><p class="meta" data-copy="tatterMeta"></p><p data-copy="tatter"></p><p><a data-link="tatter">Listen on Apple Podcasts</a></p><div data-video></div><p style="margin-top:.7rem" data-copy="retelling"></p></div></section>
+<section id="books" class="wide"><h2>1000 Picture Books</h2><p class="say" data-copy="thousand"></p><p><a data-link="books">Browse all 1000 books</a></p><div class="cv"></div></section>
+<section id="contact"><div><h2>Contact</h2><p class="say"><a data-link="mail">jonah.dragan@gmail.com</a></p><p><a data-link="insta">Instagram</a>, <a data-link="yt">YouTube</a></p></div></section>
+</div>
+<script src="shared.js"></script><script src="dragonlib.js"></script><script>
+const C={ink:"#1c2342",body:"#d8392b",belly:"#ffd08a",horn:"#f3a53a",fin:"#f07f2e",scale:"#a3211a",mouth:"#6d1020"};
+const D=[[665,2,4],[167,15,33],[154,30,2],[104,51,30],[304,64,3],[849,82,28],[396,3,60],[220,18,74],[135,42,68],[586,60,56],[534,74,70],[868,86,64]];
+$(".cv").innerHTML=D.map(([n,x,y],i)=>`<a class="${i%3==1||i==6||i==11?"f":""}" style="left:${x}%;top:${y}%;width:clamp(96px,13.5%,172px);--r:${[-5,4,-2,6,-4,3][i%6]}deg" href="${post(n)}"><img loading="lazy" src="${cover(n)}" alt="Read the review"></a>`).join("");
+const pg=$("#pg"),sv=$("#d");let H0=[0,0,1,0];
+function draw(){const W=pg.clientWidth,T=pg.offsetHeight,m=W<760,box=s=>{const e=$(s),y=e.offsetTop;return[y,y+e.offsetHeight,e.offsetLeft,e.offsetLeft+e.offsetWidth]};
+ const h=box("header"),a=box("#about"),s=box("#storytelling"),b=box("#books"),c=box("#contact"),cv=$(".cv"),cy=b[0]+cv.offsetTop,ch=cv.offsetHeight,g=m?95:125;
+ const hs=m?.62:Math.min(1.28,W/1000),hx=m?W*.34:W*.665,hy=m?118:h[0]+70; // head origin
+ const nx=hx+262*hs,ny=hy+135*hs,R=m?W-14:W-40,L=m?14:58;
+ const P=[[nx-6,ny],[nx+46*hs,ny+14*hs],[m?R-14:W-28,ny+130*hs],[m?W*.8:W*.9,h[1]-(m?10:40)],[W*.6,h[1]+g*.62]];
+ if(m)P.push([W*.2,h[1]+g],[L-40,a[0]+100],[L-50,a[1]-80],[W*.3,a[1]+g],[W*.75,a[1]+g],[R+46,s[0]+120],[R+46,s[1]-90],[W*.6,s[1]+g*1.1],[W*.2,s[1]+g*.8],[-40,b[0]+120]);
+ else P.push([W*.26,h[1]+g*1.1],[W*.115,a[0]+130],[W*.2,a[0]+(a[1]-a[0])*.42],[W*.1,a[0]+(a[1]-a[0])*.74],[W*.24,a[1]+g*.55],[W*.56,a[1]+g*.95],[W*.84,s[0]+90],[W*.74,s[0]+(s[1]-s[0])*.4],[W*.9,s[0]+(s[1]-s[0])*.72],[W*.8,s[1]+g*.8],[W*.82,b[0]+150]);
+ P.push([W*(m?.5:.9),cy+20],[W*.62,cy+ch*.2],[W*.34,cy+ch*.1],[W*.09,cy+ch*.3],[W*.2,cy+ch*.56],[W*.5,cy+ch*.5],[W*.8,cy+ch*.42],[W*.94,cy+ch*.7],[W*.72,cy+ch*.98],[W*.4,cy+ch+60],[W*.62,c[0]+10],[W*.86,c[0]+110],[W*.78,c[0]+230],[W*.9,c[0]+300],[W*.83,c[0]+340]);
+ const k=m?.5:Math.min(1,W/1150),wf=t=>k*(t<.1?46*hs/k*1+ (62-46*hs/k)*(t/.1):t<.55?62-4*Math.sin(t*9):62*Math.pow(1-(t-.55)/.45,.8)+3);
+ const B=DRAGON.body(P,wf,{side:-1,step:m?5:7,smooth:m?9:13});
+ const e=B.S.at(-1),f=B.S.at(-6),an=Math.atan2(e[1]-f[1],e[0]-f[0])*180/Math.PI;
+ H0=[hx,hy,hs];sv.setAttribute("viewBox",`0 0 ${W} ${T}`);
+ sv.innerHTML=`<g transform="translate(${e[0]} ${e[1]}) rotate(${an}) scale(${k})"><path d="M-8 0C10-34 40-30 66 0 40 30 10 34-8 0z" fill="${C.fin}" stroke="${C.ink}" stroke-width="3"/></g>`+DRAGON.svg(B,C,m?2:3)+`<g id="hd" tabindex="0" role="button" aria-label="Make the dragon breathe fire" transform="translate(${hx} ${hy}) scale(${hs})">${DRAGON.head(C,3)}</g><g id="fl"></g>`;
+ $("#hd").onclick=breathe;$("#hd").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();breathe()}}}
+let FX=false;function breathe(){if(FX)return;FX=true;const[x,y,s]=H0,fl=$("#fl");const n=calm?0:80;for(let i=0;i<n;i++){const c=document.createElementNS("http://www.w3.org/2000/svg","path"),r=9+Math.random()*22;c.setAttribute("d",`M0 ${-r}Q${r} 0 0 ${r}Q${-r} 0 0 ${-r}z`);c.setAttribute("fill",["#ff6a1a","#ffb13b","#ffe08a","#e8331a"][i%4]);fl.append(c);const ox=x+34*s,oy=y+136*s;c.animate([{transform:`translate(${ox}px,${oy}px) rotate(90deg) scale(.3)`,opacity:1},{transform:`translate(${ox-(190+Math.random()*420)*s}px,${oy+(20+Math.random()*230)*s}px) rotate(${50+Math.random()*80}deg) scale(1.9)`,opacity:0}],{duration:650+Math.random()*700,delay:i*13,easing:"cubic-bezier(.1,.6,.4,1)",fill:"both"}).onfinish=()=>c.remove()}
+ const L=$$("h1 span").reverse();L.forEach((e,i)=>{setTimeout(()=>e.classList.add("hot"),250+i*70);setTimeout(()=>e.classList.remove("hot"),1700+i*90)});setTimeout(()=>FX=false,2600)}
+addEventListener("pointermove",e=>{const p=$(".pupil");if(!p)return;const r=pg.getBoundingClientRect(),[x,y,s]=H0,dx=e.clientX-r.left-(x+160*s),dy=e.clientY-r.top-(y+80*s),d=Math.hypot(dx,dy)||1;p.setAttribute("transform",`translate(${dx/d*5+2} ${dy/d*6})`)});
+draw();document.fonts.ready.then(draw);addEventListener("load",draw);let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(draw,120)});
+</script></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Jonah Dragan: The floor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Gloock&family=Griffy&family=Ribeye+Marrow&family=Uncial+Antiqua&family=Emilys+Candy&family=Chonburi&family=Sancreek&family=Grenze+Gotisch:wght@800&family=Londrina+Solid:wght@900&family=Bitter:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Every review was photographed on the same oak floor. So the site is the floor, with all 1000 books on it. */
+:root{--oak:#b9803f;--paper:#fdfdfb;--ink:#201a16;--pencil:#1d5fae}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--oak);color:var(--ink);font:400 17px/1.55 Bitter,Georgia,serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#view{position:fixed;inset:0;cursor:grab}#view.g{cursor:grabbing}
+#w{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.bk{position:absolute;display:block;transition:transform .22s;border-radius:1px;box-shadow:0 1px 2px #2a1503cc,0 5px 9px -1px #2a15038c;background-size:100% 100%}
+.bk:hover,.bk:focus-visible{transform:rotate(0) scale(1.09)!important;z-index:5;box-shadow:0 18px 30px -4px #2a1503b0;outline:0}
+.lt{position:absolute;width:190px;height:240px;display:grid;place-items:center;font-size:170px;line-height:1;cursor:grab;border-radius:2px 5px 5px 2px;box-shadow:0 1px 2px #2a1503cc,0 7px 12px -1px #2a150390,inset 7px 0 0 #0000001f,inset 9px 0 0 #ffffff26;z-index:3}
+.lt.up{z-index:9;box-shadow:0 26px 40px -6px #2a1503b0,inset 7px 0 0 #0000001f;cursor:grabbing}
+.sh{position:absolute;background:var(--paper);padding:34px 36px;box-shadow:0 1px 2px #2a150399,0 5px 12px -2px #2a150370;z-index:2;user-select:text;-webkit-user-select:text;cursor:auto}
+.sh p{margin:0 0 12px}.sh h2{font:400 38px/1 Caprasimo,serif;margin:0 0 14px}.sh h3{font:700 20px/1.2 Bitter,serif;margin:0 0 4px}.sh a{color:var(--pencil)}
+.tape:before{content:"";position:absolute;left:50%;top:-14px;width:120px;height:30px;margin-left:-60px;background:#f3e7a9c9;transform:rotate(-2deg)}
+.index{background:repeating-linear-gradient(#fff 0 33px,#a9cbe6 33px 34px);line-height:34px;padding-top:34px}.index h2{line-height:34px;margin:0}.index p{margin:0}
+nav{position:fixed;left:16px;top:16px;z-index:20;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 32px)}
+nav button,nav a{font:700 15px/1 Bitter,serif;background:var(--paper);color:var(--ink);border:0;padding:12px 14px;cursor:pointer;text-decoration:none;box-shadow:0 1px 3px #2a150399;border-radius:2px}nav button:hover,nav a:hover{background:#ffe27a}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
+#card{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:var(--paper);border:0;padding:0;box-shadow:0 30px 80px #2a1503d0;display:none;grid-template-columns:minmax(0,auto) minmax(0,1fr);margin:0;color:var(--ink);user-select:text}
+#card[open]{display:grid}#card::backdrop{background:#2a150380}#card img{display:block;max-width:380px;width:100%;max-height:70vh;object-fit:contain;align-self:center;padding:28px 0 28px 28px}
+#card div{padding:30px}#card h2{font:400 34px/1.05 Caprasimo,serif;margin:0 0 6px}#card p{margin:0 0 14px}#card button{font:700 15px/1 Bitter;border:0;background:#ffe27a;padding:12px 14px;cursor:pointer;margin-right:10px}
+@media(max-width:700px){#card[open]{grid-template-columns:1fr}#card img{padding:22px 22px 0;max-height:40vh}#card div{padding:22px}}
+</style></head><body>
+<div id="view"><div id="w"></div></div>
+<nav aria-label="Main navigation"><button data-go="home">Jonah Dragan</button><button data-go="about">About</button><button data-go="story">Storytelling</button><button data-go="contact">Contact</button><button id="rnd">Pick me a book</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></nav>
+<dialog id="card"></dialog>
+<template id="papers">
+<div class="sh tape" id="tag" style="left:-420px;top:200px;width:840px;padding:22px;text-align:center;transform:rotate(-.6deg)"><p style="font:400 34px/1.15 Caprasimo;margin:0" data-copy="tagline"></p></div>
+<div class="sh" id="about" style="left:-1930px;top:-120px;width:600px;transform:rotate(-1.6deg)"><h2>About</h2><p data-copy="about1"></p><p data-copy="about2" style="margin:0"></p></div>
+<div class="sh" style="left:-1290px;top:-260px;width:470px;padding:14px 14px 40px;transform:rotate(2deg)"><img src="../jonah.webp" alt="Jonah Dragan in front of shelves of picture books" style="width:100%;display:block" draggable="false"></div>
+<div class="sh" id="story" style="left:1270px;top:-330px;width:600px;transform:rotate(1.2deg)"><h2>Storytelling</h2><h3>Tatterhood</h3><p data-copy="tatterMeta" style="font-style:italic"></p><p data-copy="tatter"></p><p><a data-link="tatter">Listen on Apple Podcasts</a></p><div data-video></div><p style="margin:10px 0 0" data-copy="retelling"></p></div>
+<div class="sh index" id="contact" style="left:1060px;top:700px;width:440px;height:204px;transform:rotate(-2.2deg)"><h2 style="font-size:30px">Contact</h2><p><a data-link="mail">jonah.dragan@gmail.com</a></p><p><a data-link="insta">Instagram</a></p><p><a data-link="yt">YouTube</a></p></div>
+<div class="sh" style="left:-1010px;top:840px;width:640px;padding:26px 32px;transform:rotate(.7deg)"><p style="font-size:23px;line-height:1.4;margin:0" data-copy="thousand"></p></div>
+</template>
+<script src="books.js"></script><script>document.getElementById("w").append(document.getElementById("papers").content)</script><script src="shared.js"></script><script>
+const w=$("#w"),V=$("#view"),R=rng(99);
+/* parquet, after the strip oak in the photos */
+(()=>{const c=document.createElement("canvas"),S=1200;c.width=c.height=S;const g=c.getContext("2d"),pw=75;
+ for(let i=0;i<16;i++){let y=-R()*300,y0=y;const cuts=[];while(y<S+y0){cuts.push(y);y+=260+R()*330}cuts.push(S+y0);
+  for(let k=0;k<cuts.length-1;k++){const h=cuts[k+1]-cuts[k],l=52+R()*13,hu=29+R()*5;for(const o of[0,S]){g.save();g.beginPath();g.rect(i*pw,cuts[k]+o,pw,h);g.clip();g.fillStyle=`hsl(${hu} 56% ${l}%)`;g.fillRect(i*pw,cuts[k]+o,pw,h);const q=rng(i*97+k*13+5);for(let j=0;j<34;j++){g.strokeStyle=`hsla(${hu-6} 60% ${q()<.7?30:72}% / ${.05+q()*.16})`;g.lineWidth=.6+q()*2;g.beginPath();const x=i*pw+q()*pw,b=(q()-.5)*16;g.moveTo(x,cuts[k]+o);g.bezierCurveTo(x+b,cuts[k]+o+h*.3,x-b,cuts[k]+o+h*.7,x+b*.4,cuts[k]+o+h);g.stroke()}
+   g.strokeStyle="#4a2608b0";g.lineWidth=1.6;g.strokeRect(i*pw,cuts[k]+o,pw,h);g.restore()}}}
+ V.style.backgroundImage=`url(${c.toDataURL("image/jpeg",.9)})`})();
+/* letters of his name, each one a picture book */
+const F=["Caprasimo","Uncial Antiqua","Ribeye Marrow","Gloock","Griffy","Grenze Gotisch","Emilys Candy","Sancreek","Londrina Solid","Chonburi","Caprasimo"],C=[["#d8412f","#fff3d6"],["#14395c","#f6c945"],["#f2c230","#1d1b1b"],["#1f6f5c","#fff"],["#1b1b22","#ff8a5c"],["#7b1e28","#f7d27c"],["#f4efe6","#c3322b"],["#2b7fc0","#fff"],["#ee7f2d","#1b1b22"],["#3b2a63","#f5d7ff"],["#8fbf5a","#15301f"]];
+"JONAHDRAGAN".split("").forEach((ch,i)=>{const e=document.createElement("div"),r=i>4,k=r?i-5:i;e.className="lt";e.setAttribute("aria-hidden","true");e.textContent=ch;e.style.cssText=`left:${(r?-624:-520)+k*208+(R()-.5)*12}px;top:${(r?-75:-345)+(R()-.5)*20}px;background:${C[i][0]};color:${C[i][1]};font-family:"${F[i]}";font-weight:${F[i].match(/Grenze|Londrina/)?900:400};transform:rotate(${(R()-.5)*9}deg)`;w.append(e)});
+w.insertAdjacentHTML("beforeend",'<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Jonah Dragan</h1>');
+/* books spiral out from the middle in the order he read them */
+const G=196,clear=[[-660,-360,650,300],...$$('.sh').slice(1).map(e=>[e.offsetLeft,e.offsetTop,e.offsetLeft+e.offsetWidth,e.offsetTop+e.offsetHeight])],cells=[];for(let y=-19;y<20;y++)for(let x=-27;x<29;x++){const cx=x*G,cy=y*G-20;if(clear.some(([a,b,c,d])=>cx>a-82&&cx<c+82&&cy>b-82&&cy<d+82))continue;cells.push([cx,cy,Math.hypot(cx*.72,cy)])}
+cells.sort((a,b)=>a[2]-b[2]);
+const els=BOOKS.map((b,i)=>{const[cx,cy]=cells[i],s=(b.k?172:150)/Math.max(b.w,b.h)*(.9+R()*.16),bw=b.w*s,bh=b.h*s,e=document.createElement("a");e.className="bk";e.href=post(b.n);e.title=b.t;e.setAttribute("aria-label",b.t);e.draggable=false;const x=cx-bw/2+(R()-.5)*22,y=cy-bh/2+(R()-.5)*22;e.style.cssText=`left:${x}px;top:${y}px;width:${bw}px;height:${bh}px;background-color:${b.c};transform:rotate(${(R()-.5)*14}deg)`;e.onclick=v=>{v.preventDefault();if(!moved)card(b)};w.append(e);return{e,x:cx,y:cy,b,on:false}});
+function card(b){const d=$("#card");d.innerHTML=`<img alt=""><div><h2></h2><p class="a"></p><p class="o"></p><p><a style="color:var(--pencil)">Read the whole review</a></p><button type="button">Put it back</button></div>`;d.querySelector("img").src=cover(b.n);d.querySelector("h2").textContent=b.t;d.querySelector(".a").textContent=b.a;d.querySelector(".o").textContent=b.o;d.querySelector("a").href=post(b.n);d.querySelector("button").onclick=()=>d.close();d.showModal()}
+$("#card").onclick=e=>{if(e.target.id==="card")e.target.close()};
+const fit=()=>innerWidth<700?Math.max(.3,innerWidth/1300):Math.min(1.1,innerWidth/1880,innerHeight/1080);let z=fit(),x=0,y=0,vx=0,vy=0,drag=null,moved=false,fly=null;y=-20;
+const draw=()=>{const ox=innerWidth/2-x*z,oy=innerHeight/2-y*z;w.style.transform=`translate(${ox}px,${oy}px) scale(${z})`;V.style.backgroundPosition=`${ox}px ${oy}px`;V.style.backgroundSize=1200*z+"px";const mx=innerWidth/z/2+350,my=innerHeight/z/2+350;for(const q of els)if(!q.on&&Math.abs(q.x-x)<mx&&Math.abs(q.y-y)<my){q.on=true;q.e.style.backgroundImage=`url(${cover(q.b.n)})`}};
+const clamp=()=>{x=Math.max(-4600,Math.min(4600,x));y=Math.max(-3300,Math.min(3300,y))};
+const pts=new Map();let pinch=0;
+V.addEventListener("pointerdown",e=>{moved=false;if(e.target.closest(".sh"))return;fly=null;pts.set(e.pointerId,[e.clientX,e.clientY]);const l=e.target.closest(".lt");drag={l,x:e.clientX,y:e.clientY};if(l)l.classList.add("up");vx=vy=0;V.classList.add("g")});
+addEventListener("pointermove",e=>{if(!drag||!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=true;return}
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;drag.x=e.clientX;drag.y=e.clientY;if(drag.l){drag.l.style.left=parseFloat(drag.l.style.left)+dx/z+"px";drag.l.style.top=parseFloat(drag.l.style.top)+dy/z+"px"}else{x-=vx=dx/z;y-=vy=dy/z;clamp();draw()}});
+const up=e=>{pts.delete(e.pointerId);pinch=0;if(pts.size)return;drag?.l?.classList.remove("up");if(drag?.l)vx=vy=0;drag=null;V.classList.remove("g")};addEventListener("pointerup",up);addEventListener("pointercancel",up);
+V.addEventListener("wheel",e=>{e.preventDefault();fly=null;if(e.ctrlKey||e.metaKey)zoom(Math.exp(-e.deltaY*.01),e.clientX,e.clientY);else{x+=e.deltaX/z;y+=e.deltaY/z;clamp();draw()}},{passive:false});
+function zoom(f,cx=innerWidth/2,cy=innerHeight/2){const n=Math.max(.16,Math.min(1.8,z*f));x+=(cx-innerWidth/2)*(1/z-1/n);y+=(cy-innerHeight/2)*(1/z-1/n);z=n;clamp();draw()}
+const to=(X,Y,Z)=>{if(calm){x=X;y=Y;z=Z;draw()}else fly={X,Y,Z}};
+const spot={home:()=>to(0,-20,fit()),about:()=>innerWidth<700?to(-1630,150,innerWidth/640):to(-1370,130,Math.min(1,innerWidth/1300,innerHeight/760)),story:()=>to(1570,60,Math.min(1,innerWidth/640,innerHeight/860)),contact:()=>to(1280,800,Math.min(1.3,innerWidth/520))};
+$$("[data-go]").forEach(b=>b.onclick=()=>spot[b.dataset.go]());$("#zi").onclick=()=>zoom(1.35);$("#zo").onclick=()=>zoom(1/1.35);
+$("#rnd").onclick=()=>{const q=els[Math.floor(Math.random()*els.length)];to(q.x,q.y,1);setTimeout(()=>card(q.b),calm?0:1100)};
+addEventListener("keydown",e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k&&!$("#card").open){x+=k[0]*140/z;y+=k[1]*140/z;clamp();draw()}});
+w.addEventListener("focusin",e=>{const q=els.find(q=>q.e===e.target);if(q&&!drag&&q.e.matches(":focus-visible")){to(q.x,q.y,z)}});
+(function tick(){if(fly){x+=(fly.X-x)*.09;y+=(fly.Y-y)*.09;z+=(fly.Z-z)*.09;if(Math.abs(fly.X-x)<.5&&Math.abs(fly.Z-z)<.001)fly=null;draw()}else if(!drag&&(Math.abs(vx)>.1||Math.abs(vy)>.1)){x-=vx;y-=vy;vx*=.93;vy*=.93;clamp();draw()}requestAnimationFrame(tick)})();
+addEventListener("resize",draw);if(spot[location.hash.slice(1)])spot[location.hash.slice(1)]();draw();
+</script></body></html>

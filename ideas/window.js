@@ -1,0 +1,27 @@
+const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+/* minute, page, sky top, sky low, roofs, frame, lights on (0-1) */
+const K = [[0, "#1c2437", "#0f1830", "#2a3b62", "#0b1122", "#39445f", 1], [300, "#1c2437", "#111b36", "#33456d", "#0c1224", "#39445f", .5], [390, "#e9d9d4", "#8fa6c6", "#f3c9b4", "#4b5068", "#fbf6f3", .1], [510, "#e2ebee", "#a9cbdc", "#e4eef0", "#6d8390", "#ffffff", 0], [960, "#e2ebee", "#9cc4da", "#e6eeea", "#6d8390", "#ffffff", 0], [1065, "#ecd6c6", "#7f93b8", "#f0b48c", "#4a4a63", "#fff8f1", .3], [1140, "#39405c", "#27345d", "#a3778a", "#1b2138", "#5c6584", 1], [1230, "#1c2437", "#0f1830", "#2a3b62", "#0b1122", "#39445f", 1], [1440, "#1c2437", "#0f1830", "#2a3b62", "#0b1122", "#39445f", 1]];
+const r = rng(41), stars = Array.from({ length: 46 }, () => `<circle cx="${(44 + r() * 272).toFixed(1)}" cy="${(32 + r() * 175).toFixed(1)}" r="${(.5 + r() * .8).toFixed(2)}"/>`).join("");
+/* a row of Brooklyn roofs: x, width, top */
+const H = [[30, 62, 262], [92, 50, 246], [142, 66, 270], [208, 46, 252], [254, 80, 238]], lit = [];
+const houses = H.map(([x, w, y]) => { const c = Math.floor((w - 10) / 17), g = (w - c * 9) / (c + 1); for (let j = 0; j < 4; j++)for (let i = 0; i < c; i++)if (r() > .46) lit.push(`<rect x="${(x + g + i * (9 + g)).toFixed(1)}" y="${y + 18 + j * 25}" width="9" height="14"/>`); return `<path d="M${x - 2} ${y}h${w + 4}v5h-2V360H${x}V${y + 5}h-2z"/>` }).join("");
+/* real moon: age in days since a known new moon */
+const age = ((Date.now() / 864e5 - 10962.76) % 29.530588 + 29.530588) % 29.530588, ph = age / 29.530588, R = 15, k = Math.cos(2 * Math.PI * ph) * R, wax = ph < .5;
+const moon = `<circle r="${R}" fill="#fff" opacity=".1"/><path fill="#f4efdc" d="M0 ${-R}A${R} ${R} 0 0 ${wax ? 1 : 0} 0 ${R}A${Math.abs(k).toFixed(2)} ${R} 0 0 ${(k > 0) === wax ? 0 : 1} 0 ${-R}"/>`;
+const CAT = "M0 0C-3 -9 1 -19 5 -25C3 -31 4 -37 6 -42L10 -37C12 -38 15 -38 17 -37L21 -42C23 -36 23 -30 20 -26C26 -18 28 -8 26 0C34 1 40 -2 42 -8C45 -6 43 3 34 4L2 4Z";
+$("#scene").innerHTML = `<g clip-path="url(#in)"><rect x="42" y="30" width="276" height="330" fill="url(#sky)"/><g id="st" fill="#fff">${stars}</g><g id="sun"><circle r="13" fill="#fff6dc"/></g><g id="mo">${moon}</g>
+<g id="roofs"><g transform="translate(160 262)"><path d="M-9 8V-12M9 8V-12M-9 0L9 -8M9 0L-9 -8" stroke="currentColor" stroke-width="1.8"/><path d="M-13 -12V-34H13V-12ZM-15 -34L0 -46L15 -34Z" fill="currentColor"/></g>${houses}<a id="cat2" href="${post(95)}" aria-label="Have you ever wondered where cats go at night?"><path transform="translate(268 238) scale(.5)" d="${CAT}"/><g transform="translate(268 238) scale(.5)" fill="#f6cf7d"><circle cx="9" cy="-32" r="1.7"/><circle cx="15" cy="-32" r="1.7"/></g></a></g><g id="lit" fill="#f6cf7d">${lit.join("")}</g></g>
+<g id="fr"><path fill-rule="evenodd" d="M28 16H332V370H28ZM42 30V356H318V30ZM0 0"/><path d="M176 30h8v326h-8zM42 188h276v8H42z"/><path d="M14 366H346V382H14ZM26 382H334V390H26Z"/></g>
+<g id="can"><circle id="gl" cx="118" cy="308" r="70" fill="url(#glow)"/><path d="M112 320h12v42h-12z" fill="#f3ead8"/><path d="M104 360h28l-4 6h-20z" fill="#8a8f9c"/><path d="M118 320v-5" stroke="#3a3330" stroke-width="1.5"/><g id="flame"><path d="M118 318C111 313 113 304 118 296C123 304 125 313 118 318Z" fill="#ffd98a"/></g></g>
+<a id="cat1" href="${post(95)}" aria-label="Have you ever wondered where cats go at night?"><path transform="translate(236 362) scale(1.5)" d="${CAT}"/></a>`;
+const op = (s, v) => { const e = $(s); e.style.opacity = v; if (e.tagName == "a") { e.style.pointerEvents = v > .5 ? "" : "none"; e.setAttribute("tabindex", v > .5 ? 0 : -1) } };
+function draw(m) {
+  let i = K.findIndex(x => x[0] > m); if (i < 0) i = K.length - 1; const a = K[i - 1], b = K[i], t = (m - a[0]) / (b[0] - a[0]), c = j => mix(a[j], b[j], t), n = a[6] + (b[6] - a[6]) * t, bg = c(1), lum = [1, 3, 5].reduce((s, q, j) => s + [.2126, .7152, .0722][j] * (parseInt(bg.slice(q, q + 2), 16) / 255) ** 2.2, 0), B = document.body.style;
+  B.setProperty("--bg", bg); B.setProperty("--fg", lum > .19 ? "#141b25" : "#f6f3ec"); $("#s0").setAttribute("stop-color", c(2)); $("#s1").setAttribute("stop-color", c(3));
+  $("#roofs").style.color = $("#roofs").style.fill = c(4); $("#fr").style.fill = c(5); $("#cat1").style.fill = "#23262f"; $("#roofs").querySelector("a").style.fill = c(4);
+  const dark = m < 330 || m > 1110; op("#st", Math.max(0, n * 1.6 - .8)); op("#lit", n); op("#can", 1); op("#flame", n > .25 ? 1 : 0); op("#gl", n); op("#cat1", dark ? 0 : 1); op("#cat2", dark ? 1 : 0);
+  const arc = (p, e) => `translate(${50 + 260 * p} ${150 - 95 * Math.sin(Math.PI * p) + e})`; const sp = (m - 400) / 660; $("#sun").setAttribute("transform", arc(sp, sp < 0 || sp > 1 ? 300 : 0)); const mp = ((m + 1440 - 1080) % 1440) / 780; $("#mo").setAttribute("transform", arc(mp, mp > 1 ? 400 : 10));
+  const h = Math.floor(m / 60); $("#t").textContent = `${h % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+}
+const s = $("#h"), nowM = () => { const d = new Date; return d.getHours() * 60 + d.getMinutes() }; let live = !location.hash; const set = m => { s.value = m; draw(+m) };
+s.oninput = () => { live = false; draw(+s.value) }; $("#now").onclick = () => { live = true; set(nowM()) }; set(location.hash ? +location.hash.slice(1) : nowM()); setInterval(() => live && set(nowM()), 20000);
